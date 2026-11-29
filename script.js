@@ -1,59 +1,84 @@
-let claimedCount = 0;
+let claimedCount = 0, footerTimer;
+const el = id => document.getElementById(id);
 
-// 1. Filter Workshops by Track (All / Web Dev / AI & Data)
-function filterEvents(track, clickedButton) {
-  const buttons = document.querySelectorAll('.filter-btn');
-  buttons.forEach(btn => btn.classList.remove('active'));
-  clickedButton.classList.add('active');
-
-  const cards = document.querySelectorAll('.card');
-  cards.forEach(card => {
-    if (track === 'all' || card.classList.contains(track)) {
-      card.style.display = 'flex';
-    } else {
-      card.style.display = 'none';
-    }
+// 1. Filter Workshops by Track
+function filterEvents(track, clickedBtn) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  clickedBtn.classList.add('active');
+  document.querySelectorAll('#events .card').forEach(card => {
+    card.style.display = track === 'all' || card.classList.contains(track) ? 'flex' : 'none';
   });
 }
 
-// 2. Claim a Seat & Prevent Duplicate Registration
-function registerEvent(title, schedule, buttonElement) {
-  // Prevent clicking the same workshop twice
-  if (buttonElement.classList.contains('claimed')) {
-    return;
-  }
+// 2. Claim a Seat (duplicate-safe)
+function registerEvent(title, schedule, btn) {
+  if (btn.classList.contains('claimed')) return;
+  const passList = el('pass-list');
+  if (claimedCount === 0) passList.innerHTML = '';
 
-  const passList = document.getElementById('pass-list');
-
-  // Remove empty placeholder on first registration
-  if (claimedCount === 0) {
-    passList.innerHTML = '';
-  }
-
-  // Add workshop to My Passes list
   const li = document.createElement('li');
-  li.innerHTML = `<strong>${title}</strong> <span>${schedule}</span>`;
+  li.innerHTML = `<strong></strong><span></span>`;
+  li.firstElementChild.textContent = title;
+  li.lastElementChild.textContent = schedule;
   passList.appendChild(li);
 
-  // Update button state & counter
-  buttonElement.innerText = '✓ Seat Claimed';
-  buttonElement.classList.add('claimed');
-  claimedCount++;
-  document.getElementById('seat-count').innerText = claimedCount;
+  btn.textContent = '✓ Seat Claimed';
+  btn.classList.add('claimed');
+  btn.disabled = true;
+  el('seat-count').textContent = ++claimedCount;
+  el('reset-btn').disabled = false;
 }
 
 // 3. Reset All Passes
 function resetPasses() {
-  const passList = document.getElementById('pass-list');
-  passList.innerHTML = '<li class="empty-msg">No seats claimed yet. Click "+ Claim Seat" on any workshop above!</li>';
-
-  // Reset all buttons back to "+ Claim Seat"
-  const joinButtons = document.querySelectorAll('.join-btn');
-  joinButtons.forEach(btn => {
-    btn.innerText = '+ Claim Seat';
+  el('pass-list').innerHTML = '<li class="empty-msg">No seats claimed yet. Select "+ Claim Seat" on any workshop above.</li>';
+  document.querySelectorAll('#events .join-btn').forEach(btn => {
+    btn.textContent = '+ Claim Seat';
     btn.classList.remove('claimed');
+    btn.disabled = false;
   });
-
   claimedCount = 0;
-  document.getElementById('seat-count').innerText = '0';
+  el('seat-count').textContent = '0';
+  el('reset-btn').disabled = true;
 }
+
+// 4. Student Query Modal
+function openQueryModal() {
+  el('form-status').hidden = true;
+  el('query-modal').hidden = false;
+  el('query-modal').querySelector('input[name="name"]').focus();
+}
+
+function closeQueryModal() {
+  el('query-modal').hidden = true;
+}
+
+function submitQuery(event) {
+  event.preventDefault();
+  const form = event.target, status = el('form-status');
+  status.textContent = `Thanks, ${form.elements.name.value.trim()}! Your query has been submitted to CodeForge.`;
+  status.hidden = false;
+  form.reset();
+}
+
+el('query-modal').addEventListener('click', e => e.target.id === 'query-modal' && closeQueryModal());
+document.addEventListener('keydown', e => e.key === 'Escape' && closeQueryModal());
+
+// 5. Smooth Navigation for 'My Passes' & 'Connect'
+document.querySelectorAll('a[href="#passes"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    el('passes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+document.querySelector('a[href="#contact"]').addEventListener('click', e => {
+  e.preventDefault();
+  const footer = el('contact');
+  footer.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  footer.classList.remove('highlight');
+  void footer.offsetWidth;
+  footer.classList.add('highlight');
+  clearTimeout(footerTimer);
+  footerTimer = setTimeout(() => footer.classList.remove('highlight'), 1500);
+});
