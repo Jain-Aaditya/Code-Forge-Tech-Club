@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeForge Tech Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">CodeForge</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#events">Workshops</a>
+      <a href="#passes">My Passes</a>
+      <a href="#contact">Connect</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Build. Break. Ship.</h1>
+    <p>The official student developer community for hands-on coding workshops, hackathons, and tech talks.</p>
+    <a href="#events" class="btn-primary">View Upcoming Events</a>
+  </section>
+
+  <!-- Interactive Workshops Section -->
+  <section id="events" class="events-section">
+    <h2>Upcoming Sessions</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterEvents('all', this)">All Tracks</button>
+      <button class="filter-btn" onclick="filterEvents('web', this)">Web Dev</button>
+      <button class="filter-btn" onclick="filterEvents('ai', this)">AI & Data</button>
+    </div>
+
+    <!-- Event Cards Grid -->
+    <div class="events-grid">
+      <div class="card web">
+        <div>
+          <span class="tag">Web Dev</span>
+          <h3>Frontend Bootcamp</h3>
+          <p>Build responsive interfaces from scratch using modern CSS Grid and DOM manipulation.</p>
+        </div>
+        <div>
+          <span class="meta">Saturday • Lab 302</span>
+          <button class="join-btn" onclick="registerEvent('Frontend Bootcamp', 'Saturday • Lab 302', this)">+ Claim Seat</button>
+        </div>
+      </div>
+
+      <div class="card ai">
+        <div>
+          <span class="tag">AI & Data</span>
+          <h3>Intro to Neural Networks</h3>
+          <p>Understand how perceptrons learn and build a basic classifier in Python.</p>
+        </div>
+        <div>
+          <span class="meta">Monday • Auditorium B</span>
+          <button class="join-btn" onclick="registerEvent('Intro to Neural Networks', 'Monday • Auditorium B', this)">+ Claim Seat</button>
+        </div>
+      </div>
+
+      <div class="card web">
+        <div>
+          <span class="tag">Web Dev</span>
+          <h3>Git & GitHub Sprint</h3>
+          <p>Master branching, pull requests, and resolving merge conflicts in team projects.</p>
+        </div>
+        <div>
+          <span class="meta">Wednesday • Lab 104</span>
+          <button class="join-btn" onclick="registerEvent('Git & GitHub Sprint', 'Wednesday • Lab 104', this)">+ Claim Seat</button>
+        </div>
+      </div>
+
+      <div class="card ai">
+        <div>
+          <span class="tag">AI & Data</span>
+          <h3>Prompt Engineering Lab</h3>
+          <p>Learn structured prompting techniques to automate study notes and debugging.</p>
+        </div>
+        <div>
+          <span class="meta">Friday • Seminar Hall</span>
+          <button class="join-btn" onclick="registerEvent('Prompt Engineering Lab', 'Friday • Seminar Hall', this)">+ Claim Seat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registered Passes Section -->
+  <section id="passes" class="passes-section">
+    <div class="passes-header">
+      <h2>My Event Passes (<span id="seat-count">0</span>)</h2>
+      <button class="reset-btn" onclick="resetPasses()">Clear All</button>
+    </div>
+    <ul id="pass-list">
+      <li class="empty-msg">No seats claimed yet. Click "+ Claim Seat" on any workshop above!</li>
+    </ul>
+  </section>
+
+  <!-- Footer / Social Links -->
+  <footer id="contact">
+    <p>CodeForge Student Club • Department of Computer Science</p>
+    <div class="social-links">
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #1e293b;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background-color: #0f172a;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+.navbar a {
+  color: #e2e8f0;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+}
+
+.navbar a:hover {
+  color: #38bdf8;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background-color: #1e293b;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  max-width: 580px;
+  margin: 0 auto 28px;
+  color: #cbd5e1;
+}
+
+.btn-primary {
+  background-color: #38bdf8;
+  color: #0f172a;
+  padding: 12px 26px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Events Section */
+.events-section {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.events-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.filter-buttons {
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  margin: 5px;
+  border: 2px solid #0f172a;
+  background: transparent;
+  color: #0f172a;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background-color: #0f172a;
+  color: #fff;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 10px 0 18px;
+  line-height: 1.4;
+}
+
+.meta {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.join-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #0284c7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.join-btn:hover {
+  background-color: #0369a1;
+}
+
+.join-btn.claimed {
+  background-color: #16a34a;
+  cursor: default;
+}
+
+/* My Passes Section */
+.passes-section {
+  max-width: 650px;
+  margin: 10px auto 60px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.passes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+#pass-list {
+  list-style: none;
+}
+
+#pass-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.reset-btn {
+  padding: 6px 14px;
+  background-color: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Footer */
+footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.social-links {
+  margin-top: 12px;
+}
+
+.social-links a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: 500;
+}
