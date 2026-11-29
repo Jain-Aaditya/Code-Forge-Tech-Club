@@ -4,111 +4,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CodeForge Tech Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
   <header class="navbar">
-    <div class="logo">CodeForge</div>
-    <nav>
+    <a href="#home" class="logo"><span class="logo-mark">&lt;/&gt;</span> CodeForge</a>
+    <nav aria-label="Primary navigation">
       <a href="#home">Home</a>
       <a href="#events">Workshops</a>
       <a href="#passes">My Passes</a>
       <a href="#contact">Connect</a>
+      <button type="button" class="btn-sage nav-btn" onclick="openQueryModal()">Send Query</button>
     </nav>
   </header>
 
-  <!-- Hero Section -->
   <section id="home" class="hero">
-    <h1>Build. Break. Ship.</h1>
-    <p>The official student developer community for hands-on coding workshops, hackathons, and tech talks.</p>
-    <a href="#events" class="btn-primary">View Upcoming Events</a>
+    <div class="container hero-inner">
+      <div class="code-card" aria-hidden="true">
+        <div class="code-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-file">codeforge.js</span>
+        </div>
+        <pre class="code-body"><code><span class="kw">const</span> club = <span class="str">"CodeForge"</span>;
+<span class="kw">const</span> motto = [<span class="str">"Build"</span>, <span class="str">"Break"</span>, <span class="str">"Ship"</span>];
+<span class="fn">joinSession</span>(club, motto);<span class="cursor"></span></code></pre>
+      </div>
+      <span class="eyebrow">Student Developer Community</span>
+      <h1>Build. Break. <span>Ship.</span></h1>
+      <p>The official campus engineering collective for hands-on coding workshops, hackathons, and technical talks.</p>
+      <div class="hero-actions">
+        <a href="#events" class="btn-sage btn-primary">Explore Workshops</a>
+        <a href="#passes" class="btn-ghost">View My Passes</a>
+      </div>
+    </div>
   </section>
 
-  <!-- Interactive Workshops Section -->
-  <section id="events" class="events-section">
-    <h2>Upcoming Sessions</h2>
-
-    <!-- Filter Buttons -->
-    <div class="filter-buttons">
-      <button class="filter-btn active" onclick="filterEvents('all', this)">All Tracks</button>
-      <button class="filter-btn" onclick="filterEvents('web', this)">Web Dev</button>
-      <button class="filter-btn" onclick="filterEvents('ai', this)">AI & Data</button>
-    </div>
-
-    <!-- Event Cards Grid -->
-    <div class="events-grid">
-      <div class="card web">
+  <main class="container">
+    <section id="events" class="events-section">
+      <div class="section-header">
         <div>
+          <h2>Upcoming Sessions</h2>
+          <p class="section-subtitle">Reserve a seat in this week's hands-on technical tracks.</p>
+        </div>
+        <div class="filter-buttons" role="group" aria-label="Filter workshops by track">
+          <button class="filter-btn active" onclick="filterEvents('all', this)">All Tracks</button>
+          <button class="filter-btn" onclick="filterEvents('web', this)">Web Dev</button>
+          <button class="filter-btn" onclick="filterEvents('ai', this)">AI &amp; Data</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card web">
           <span class="tag">Web Dev</span>
           <h3>Frontend Bootcamp</h3>
           <p>Build responsive interfaces from scratch using modern CSS Grid and DOM manipulation.</p>
-        </div>
-        <div>
-          <span class="meta">Saturday • Lab 302</span>
-          <button class="join-btn" onclick="registerEvent('Frontend Bootcamp', 'Saturday • Lab 302', this)">+ Claim Seat</button>
-        </div>
-      </div>
+          <div class="card-footer">
+            <span class="meta">Saturday • Lab 302</span>
+            <button class="btn-sage join-btn" onclick="registerEvent('Frontend Bootcamp', 'Saturday • Lab 302', this)">+ Claim Seat</button>
+          </div>
+        </article>
 
-      <div class="card ai">
-        <div>
-          <span class="tag">AI & Data</span>
+        <article class="card ai">
+          <span class="tag">AI &amp; Data</span>
           <h3>Intro to Neural Networks</h3>
           <p>Understand how perceptrons learn and build a basic classifier in Python.</p>
-        </div>
-        <div>
-          <span class="meta">Monday • Auditorium B</span>
-          <button class="join-btn" onclick="registerEvent('Intro to Neural Networks', 'Monday • Auditorium B', this)">+ Claim Seat</button>
-        </div>
-      </div>
+          <div class="card-footer">
+            <span class="meta">Monday • Auditorium B</span>
+            <button class="btn-sage join-btn" onclick="registerEvent('Intro to Neural Networks', 'Monday • Auditorium B', this)">+ Claim Seat</button>
+          </div>
+        </article>
 
-      <div class="card web">
-        <div>
+        <article class="card web">
           <span class="tag">Web Dev</span>
-          <h3>Git & GitHub Sprint</h3>
+          <h3>Git &amp; GitHub Sprint</h3>
           <p>Master branching, pull requests, and resolving merge conflicts in team projects.</p>
-        </div>
-        <div>
-          <span class="meta">Wednesday • Lab 104</span>
-          <button class="join-btn" onclick="registerEvent('Git & GitHub Sprint', 'Wednesday • Lab 104', this)">+ Claim Seat</button>
-        </div>
-      </div>
+          <div class="card-footer">
+            <span class="meta">Wednesday • Lab 104</span>
+            <button class="btn-sage join-btn" onclick="registerEvent('Git & GitHub Sprint', 'Wednesday • Lab 104', this)">+ Claim Seat</button>
+          </div>
+        </article>
 
-      <div class="card ai">
-        <div>
-          <span class="tag">AI & Data</span>
+        <article class="card ai">
+          <span class="tag">AI &amp; Data</span>
           <h3>Prompt Engineering Lab</h3>
           <p>Learn structured prompting techniques to automate study notes and debugging.</p>
-        </div>
-        <div>
-          <span class="meta">Friday • Seminar Hall</span>
-          <button class="join-btn" onclick="registerEvent('Prompt Engineering Lab', 'Friday • Seminar Hall', this)">+ Claim Seat</button>
-        </div>
+          <div class="card-footer">
+            <span class="meta">Friday • Seminar Hall</span>
+            <button class="btn-sage join-btn" onclick="registerEvent('Prompt Engineering Lab', 'Friday • Seminar Hall', this)">+ Claim Seat</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="passes" class="passes-section">
+      <div class="passes-header">
+        <h2>My Event Passes <span id="seat-count" class="count-pill">0</span></h2>
+        <button id="reset-btn" class="reset-btn" onclick="resetPasses()" disabled>Clear All</button>
+      </div>
+      <ul id="pass-list">
+        <li class="empty-msg">No seats claimed yet. Select "+ Claim Seat" on any workshop above.</li>
+      </ul>
+    </section>
+
+    <section class="why-section">
+      <h2>Why Join CodeForge?</h2>
+      <p class="section-subtitle">Built for curious student developers who learn best by shipping.</p>
+      <div class="grid why-grid">
+        <article class="card info-card">
+          <span class="tag">01 • Practice</span>
+          <h3>Hands-On Labs</h3>
+          <p>Weekly code-along sessions focused on shipping real interfaces, APIs, and ML models from scratch.</p>
+        </article>
+        <article class="card info-card">
+          <span class="tag">02 • Community</span>
+          <h3>Peer Mentorship</h3>
+          <p>Learn directly from senior student builders through live debugging, pairing, and code reviews.</p>
+        </article>
+        <article class="card info-card">
+          <span class="tag">03 • Portfolio</span>
+          <h3>Open Source Projects</h3>
+          <p>Collaborate on campus tools, ship pull requests with peers, and grow a public GitHub portfolio.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <p>CodeForge Student Club • Department of Computer Science</p>
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
-  </section>
-
-  <!-- Registered Passes Section -->
-  <section id="passes" class="passes-section">
-    <div class="passes-header">
-      <h2>My Event Passes (<span id="seat-count">0</span>)</h2>
-      <button class="reset-btn" onclick="resetPasses()">Clear All</button>
-    </div>
-    <ul id="pass-list">
-      <li class="empty-msg">No seats claimed yet. Click "+ Claim Seat" on any workshop above!</li>
-    </ul>
-  </section>
-
-  <!-- Footer / Social Links -->
-  <footer id="contact">
-    <p>CodeForge Student Club • Department of Computer Science</p>
-    <div class="social-links">
-      <a href="https://github.com" target="_blank">GitHub</a>
-      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-    </div>
   </footer>
+
+  <div id="query-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Message CodeForge</h2>
+          <p>Share your question, idea, or feedback with the club.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close form" onclick="closeQueryModal()">&times;</button>
+      </div>
+      <form id="query-form" class="query-form" onsubmit="submitQuery(event)">
+        <label>Full Name <input type="text" name="name" placeholder="e.g. Aaditya Jain" required></label>
+        <label>Enrollment Number <input type="text" name="enrollment" placeholder="e.g. CS2026042" required></label>
+        <label>Email ID <input type="email" name="email" placeholder="e.g. student@college.edu" required></label>
+        <label>Your Course <input type="text" name="course" placeholder="e.g. B.Tech CSE" required></label>
+        <label>Your Query / Message <textarea name="query" rows="3" placeholder="What would you like to convey to CodeForge?" required></textarea></label>
+        <p id="form-status" class="form-status" hidden></p>
+        <button type="submit" class="btn-sage join-btn">Send to CodeForge</button>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
